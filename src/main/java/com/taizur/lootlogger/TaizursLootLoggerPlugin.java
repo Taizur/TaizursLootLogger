@@ -9,12 +9,12 @@ import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.ItemStack;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
-import net.runelite.client.events.NpcLootReceived;
 import lombok.extern.slf4j.Slf4j;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import net.runelite.client.events.ServerNpcLoot;
 
 
 @PluginDescriptor(
@@ -82,7 +82,7 @@ public class TaizursLootLoggerPlugin extends Plugin
 		});
 	}
 	@Subscribe
-	public void onNpcLootReceived(NpcLootReceived lootEvent)
+	public void onServerNpcLoot(ServerNpcLoot lootEvent)
 	{
 		for(ItemStack loot: lootEvent.getItems())
 		{
@@ -92,7 +92,7 @@ public class TaizursLootLoggerPlugin extends Plugin
 			ItemComposition composition = itemManager.getItemComposition(id);
 			String name = composition.getName();
 			ledger.addDrop(id, name, quantity);
-
+			System.out.println("Name: " + name + " Quantity: " + quantity);
 		}
 		Collection<DropTotal> snapshot = ledger.snapshotDrops();
 
