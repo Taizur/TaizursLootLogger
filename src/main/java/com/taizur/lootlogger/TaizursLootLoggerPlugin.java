@@ -92,7 +92,6 @@ public class TaizursLootLoggerPlugin extends Plugin
 			ItemComposition composition = itemManager.getItemComposition(id);
 			String name = composition.getName();
 			ledger.addDrop(id, name, quantity);
-			System.out.println("Name: " + name + " Quantity: " + quantity);
 		}
 		Collection<DropTotal> snapshot = ledger.snapshotDrops();
 
