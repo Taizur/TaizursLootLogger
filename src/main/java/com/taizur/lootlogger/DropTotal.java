@@ -12,9 +12,9 @@ public class DropTotal
     private long totalQuantity;
 
     @Setter
-    private int gePrice;
+    private long gePrice;
 
-    public DropTotal(int itemId, String itemName, boolean tradeable, long totalQuantity, int gePrice)
+    public DropTotal(int itemId, String itemName, boolean tradeable, long totalQuantity, long gePrice)
     {
         this.itemId = itemId;
         this.itemName = itemName;

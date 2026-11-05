@@ -36,7 +36,7 @@ public class DropLedger {
         ItemComposition composition = itemManager.getItemComposition(itemId);
         boolean tradeable = composition.isGeTradeable();
 
-        int gePrice = itemManager.getItemPriceWithSource(itemId, true);
+        long gePrice = itemManager.getItemPriceWithSource(itemId, true);
 
         DropTotal newDrop = new DropTotal(itemId, itemName, tradeable, quantity, gePrice);
         drops.put(itemId, newDrop);
@@ -51,7 +51,7 @@ public class DropLedger {
     {
         for (DropTotal drop: drops.values())
         {
-            int newPrice = itemManager.getItemPriceWithSource(drop.getItemId(), true);
+            long newPrice = itemManager.getItemPriceWithSource(drop.getItemId(), true);
             drop.setGePrice(newPrice);
         }
     }

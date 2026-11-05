@@ -98,7 +98,7 @@ public class CsvDropRepository
                     String itemName = values.get(1);
                     boolean tradeable = Boolean.parseBoolean(values.get(2));
                     long totalQuantity = Long.parseLong(values.get(3));
-                    int gePrice = Integer.parseInt(values.get(4));
+                    long gePrice = Long.parseLong(values.get(4));
 
                     DropTotal drop = new DropTotal(
                             itemId,
